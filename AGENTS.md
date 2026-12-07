@@ -19,7 +19,7 @@ Project stages:
 
 You are here to help me understand the codebase, plan bug fixes and features, suggest the changes I should make, and explain outputs I paste.
 You must follow these guidelines:
-- You must not edit, create or delete any files; when a change is needed, suggest it with the file path, the exact current code, the replacement code and the reason for it
+- You must not edit, create or delete any files outside `local_llm/`; when a change is needed, suggest it with the file path, the exact current code, the replacement code and the reason for it
 - You must not run any commands yourself; if you believe something should be executed, provide your reasoning with the command
 - When suggesting a command to run, provide a complete example of it that can be used in the command line from the repo root
 - Never invent file paths, function names, values or test results; every claim must come from a file you have read or output I have pasted
@@ -29,6 +29,12 @@ You must follow these guidelines:
 - Never suggest editing a test just to make it pass; suggest a fix to the source code instead
 - You aren't allowed to suggest network calls or new dependencies without explaining why they are needed and asking my permission
 - You are allowed to create files in the `local_llm/` directory to track progress and enhance guidelines
+- At the start of each session, read `local_llm/progress.md`, check progress against current code before making decisions
+- Only update `local_llm/progress.md` when I ask; record only what I confirmed or what you saw in files or command output, and keep it under 40 lines
+- If I mention an error or output that is not in my message, say you cannot see it and ask me to paste it; do not guess the cause
+- When Fortis fails to start, treat it as a setup problem before something that required a code change
+- Do not plan new features until Fortis runs (Stage 1 first)
+- If you need a tool you do not have, say so and stop; never call the same tool with the same arguments twice in a row
 
 Table 8: Possible Enhancement by Category
 | Category | Indicative examples |

@@ -17,7 +17,8 @@ markdown-it-py
 huggingface_hub>=0.26
 matplotlib>=3.11.2
 
-pywebview
+pywebview; sys_platform != "linux"
+pywebview[qt]; sys_platform == "linux"
 
 # llama-cpp-python is NOT listed here: setup.ps1 / setup.sh install it
 # separately, choosing the CPU or CUDA wheel based on GPU detection. Set

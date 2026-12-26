@@ -117,4 +117,8 @@ def build_chat_messages(
             ),
         }
     )
+    # Trim history until the prompt and reply fit the context window
+    max_chars = (settings.n_ctx - 2048) * 3.5
+    while len(messages) > 2 and sum(len(m["content"]) for m in messages) > max_chars:
+        messages.pop(1)
     return messages

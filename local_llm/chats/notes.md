@@ -5,3 +5,6 @@ In this session the LLM originally made a good suggestion for increasing MAX_OUT
 
 ## pi-session-2026-12-30T19-42-04-237Z_01a2c879-53cb-7070-94c2-5b2109f66a43
 This session got stuck in a loop. Need to investigate how to prevent this.
+
+## pi-session-2026-12-30T20-04-16-750Z_01a2c88d-a8eb-758e-99bc-776bab547347
+This session started well but the suggested fix was wrong, then it got stuck in a loop when directed closer to where it should be looking. Going to try chat with thinking off.

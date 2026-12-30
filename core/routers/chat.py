@@ -75,7 +75,7 @@ async def chat_endpoint(req: ChatRequest):
         await _persist_turn(req.engagement_id, req.message, reply)
         return {"reply": reply}
     role = req.role if req.role in ROLE_PRESETS else None
-    retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
+    retrieval_query = await condense_query(req.history, req.message, settings.rag_level, req.engagement_id)
     intent = detect_structured_output_request(req.message)
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)
@@ -111,7 +111,7 @@ async def chat_stream_endpoint(req: ChatRequest):
             yield reply
         return StreamingResponse(generator(), media_type="text/plain")
     role = req.role if req.role in ROLE_PRESETS else None
-    retrieval_query = await condense_query(req.history, req.message, settings.rag_level)
+    retrieval_query = await condense_query(req.history, req.message, settings.rag_level, req.engagement_id)
     intent = detect_structured_output_request(req.message)
     if intent:
         reply = await run_structured_turn(req.engagement_id, req.message, req.history or [], intent, role)

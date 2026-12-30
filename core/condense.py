@@ -18,8 +18,9 @@ def _has_user_turn(history: list) -> bool:
     )
 
 
-def heuristic_condense(history: list, message: str) -> str:
-    """Standalone query = last user turn prepended to the new message."""
+def heuristic_condense(history: list, message: str, engagement_id: str = None) -> str:
+    """Standalone query = last user turn prepended to the new message,
+    plus uploaded filenames for context."""
     last_user_content = ""
     for entry in reversed(history or []):
         if isinstance(entry, dict) and entry.get("role") == "user":
@@ -29,6 +30,16 @@ def heuristic_condense(history: list, message: str) -> str:
         return message
     if len(last_user_content) > 200:
         last_user_content = last_user_content[:200] + "..."
+
+    # Include uploaded filenames for context
+    if engagement_id:
+        from .vectorstore import list_engagement_files
+        uploaded_files = list_engagement_files(engagement_id)
+        if uploaded_files:
+            files_str = f"Uploaded files: {', '.join(uploaded_files)}. "
+            if len(files_str) + len(message) <= 200:
+                last_user_content = files_str + last_user_content
+
     return f"{last_user_content} {message}"
 
 
@@ -56,10 +67,12 @@ CONDENSE_SYSTEM_PROMPT = (
 )
 
 
-async def condense_query(history: list, message: str, level: str = "standard") -> str:
+async def condense_query(
+    history: list, message: str, level: str = "standard", engagement_id: str = None
+) -> str:
     """Full tier: one LLM rewrite with graceful fallback to the heuristic."""
     if level != "full" or not _has_user_turn(history):
-        return heuristic_condense(history, message)
+        return heuristic_condense(history, message, engagement_id)
     try:
         from engine import chat
 
@@ -83,4 +96,4 @@ async def condense_query(history: list, message: str, level: str = "standard") -
         logging.getLogger(__name__).warning(
             "Query condensation failed; using heuristic fallback", exc_info=True
         )
-        return heuristic_condense(history, message)
+        return heuristic_condense(history, message, engagement_id)

@@ -8,3 +8,6 @@ This session got stuck in a loop. Need to investigate how to prevent this.
 
 ## pi-session-2026-12-30T20-04-16-750Z_01a2c88d-a8eb-758e-99bc-776bab547347
 This session started well but the suggested fix was wrong, then it got stuck in a loop when directed closer to where it should be looking. Going to try chat with thinking off.
+
+## pi-session-2026-12-30T20-39-50-339Z_01a2c8ae-3741-7142-befb-9e3e648eef05
+This session suggested a fix which worked with tweaks in the rest of the code to pass engagement_id to it, then when I asked it to generate tests it started looping.

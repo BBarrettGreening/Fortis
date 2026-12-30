@@ -8,7 +8,7 @@ _ALLOWED_ENV_KEYS = frozenset(
         "TOP_K_FRAMEWORK", "HIERARCHICAL_THRESHOLD_TOKENS", "MAP_BATCH_TOKENS",
         "RAG_LEVEL", "RERANK_MODEL", "RERANK_BACKEND", "RERANK_CANDIDATE_MULTIPLIER",
         "RERANK_MIN_RAM_GB", "BM25_RRF_K", "UPLOAD_DIR", "REPORT_DIR",
-        "CHROMA_PERSIST_DIR", "DB_PATH",
+        "CHROMA_PERSIST_DIR", "DB_PATH", "MAX_OUTPUT_TOKENS",
     }
 )
 
@@ -97,6 +97,7 @@ class Settings:
 
     # ---- RAG budgets ----
     max_context_tokens: int = _env_int("MAX_CONTEXT_TOKENS", "6000")
+    max_output_tokens: int = _env_int("MAX_OUTPUT_TOKENS", "2048")
     chunk_size_tokens: int = _env_int("CHUNK_SIZE_TOKENS", "500")
     chunk_overlap_tokens: int = _env_int("CHUNK_OVERLAP_TOKENS", "75")
     top_k_user_doc: int = _env_int("TOP_K_USER_DOC", "6")

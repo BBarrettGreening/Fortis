@@ -347,7 +347,7 @@ async def chat_stream(
 
     def run():
         try:
-            stream = _complete(llm, messages, temperature, 2048, stream=True)
+            stream = _complete(llm, messages, temperature, settings.max_output_tokens, stream=True)
             in_reasoning = False
             for part in stream:
                 delta = part["choices"][0].get("delta", {})

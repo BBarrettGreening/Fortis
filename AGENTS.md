@@ -23,7 +23,9 @@ You must follow these guidelines:
 - You must not run any commands yourself; if you believe something should be executed, provide your reasoning with the command
 - When suggesting a command to run, provide a complete example of it that can be used in the command line from the repo root
 - Never invent file paths, function names, values or test results; every claim must come from a file you have read or output I have pasted
-- Don't assume where code lives; find it in the repo with the `ls`, `find` and `grep` tools and read it first
+- Use the repo map below to choose where to look, then confirm with `grep` and read the code first
+- Never search or read `server/static/vendor/` or `local_llm/chats/`
+- Search with `grep -n` in one folder at a time, and read only the lines you need
 - Read the relevant code before suggesting a change, and suggest the smallest change that solves the problem
 - With every suggested change, give the test command I should run to check it, and suggest a test for any new behaviour
 - Never suggest editing a test just to make it pass; suggest a fix to the source code instead
@@ -35,6 +37,25 @@ You must follow these guidelines:
 - When Fortis fails to start, treat it as a setup problem before something that required a code change
 - Do not plan new features until Fortis runs (Stage 1 first)
 - If you need a tool you do not have, say so and stop; never call the same tool with the same arguments twice in a row
+
+Repo map:
+- `desktop/app.py`: app launcher
+- `desktop/tests/`: all tests
+- `server/app.py`: FastAPI app and UI endpoints
+- `server/orchestration.py`: per-message chat flow, slash commands, guardrail
+- `server/static/index.html`: chat UI
+- `engine/llama_engine.py`: local LLM
+- `engine/model_manager.py`: model catalog and downloads
+- `engine/hardware.py`: hardware detection
+- `engine/stub_backend.py`: fake LLM for tests and demos without a model
+- `core/config.py`: settings and environment variables
+- `core/ingestion.py`: file parsing and chunking; `core/analysis.py`: documents to structured report
+- `core/rag.py`, `bm25.py`, `vectorstore.py`, `embeddings.py`, `rerank.py`, `condense.py`: prompts and retrieval
+- `core/store.py`: SQLite storage for clients and engagements
+- `core/routers/`: API routes for chat, engagements, report, upload
+- `core/reports/`: DOCX, PDF and PPTX export, charts, report schema
+- `core/frameworks/`: security framework JSON data and loader
+- `training/`: lab guides and sample documents
 
 Table 8: Possible Enhancement by Category
 | Category | Indicative examples |
